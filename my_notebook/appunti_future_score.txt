@@ -1,0 +1,141 @@
+first of all look at what the client portfolio is.
+look at tech fields of them.
+understand that to understand maybe potential useful partnerships.
+e.g. coffee capsules for delonghi.
+
+e.g. delonghi tech field has a gap related to field of coffee capsules.
+
+so again, 
+1- collect client's portfolio
+2- look at tech fields
+3- find a gap, to find stuff interesting to the client
+
+QUADRANT - present vs future score
+
+    4. ingredients:
+patent level pov, meaning attributes
+company level attributes
+cpc level attributs
+
+all three or one or a combination, you choose. we use patent level here but don't necessarily copy.
+
+    so which attributes? 
+see table.
+e.g. 
+academic = patented by university
+pct_pub = is it filed through pct system?
+oecd patent data quality score for originality
+...
+
+again same things, originality of citations combinations and ontological distance.
+
+    4.6 novelty as surprise
+
+don't necessarily use it, but it might be intereseting.
+
+...
+
+    issue of scores changing from sector to sector, how to normalize?
+
+write in prompt the description of the sector, this way the model understand correct level of shock surprise of a certain word in a certain sector. 
+
+    another issue: low score given naturally by shorter patents since it's the sum of each token's score.
+
+this needs to be solved in another way (ask her for the paper to read)
+
+
+    another issue:
+
+if you use rare synonyms for simple words you still could get high score for the wrong reason. (ask her for the paper to read to solve this issue)
+
+    4.7 width of the scope of a patent
+
+wider is better because it helps in litigation. covering more tech, more people use your patent so easier to litigate others (or defend yourself from stealers)
+
+5. RULE BASED METHODS - easiest way
+
+no need for training. select a single indicator. how? one that is relevant for our sector.
+we sccore the filings on that indicator and then we create average for the companies. 
+
+is it okay to do just this? absolutely, as long as it makes sense and we can explain why. it has to MAKE SENSE.
+
+5.2 next option: combine different indicators.
+
+ah non avevo capito che bisogna considerare recent filings. comunque come sopra, uguale.
+
+6. third option: training requiring methods
+
+first choice: select a target, just like rule-based method.
+
+e.g. in the notebook we selected i think number of citations in the first 3 years after filing.
+e.g. we also tried binary, see table
+
+
+
+train classifier train test newest
+
+what is the risk? must check a couple of things.
+
+is there info in the data? of course
+chekc also if the target has similar value in the train and in the test -> ?
+
+6.5 trying this approach in different ways.
+
+METRIC
+
+be careful, if binary, we can't use precision since we expect very few 1 and a lot of 0. os use other metrics in this case like roc or ? lotka? mia idea
+
+6.7 know which variable influence the classifier the most
+this is about AI EXPLAINABILITY
+
+e.g. for logistic regression we can use SHAP to tell us the importance of each parameter.
+
+what if we do regression? mae, ... see notebook
+
+6.9 finally inference on very very new patents
+
+7. TRANSLATE FINDINGS FROM PATENT LEVEL TO COMPANY LEVEL in our case
+
+various ways, see notebook
+
+8. MAGIC QUADRANT
+
+we will cover how to comment what we get next time. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
